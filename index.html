@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeDrop | Blood Donation Portal</title>
+  <meta name="description" content="Find blood donors near you or register to become a life-saving donor." />
+
+  <!-- Google Fonts: Space Grotesk for display headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="#home" class="logo" aria-label="LifeDrop home">
+        <!-- Simple blood-drop mark built with a rotated + rounded div (see .logo-mark in CSS) -->
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Life<strong>Drop</strong></span>
+      </a>
+
+      <!-- Nav links: hidden off-canvas on mobile, toggled via JS -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#find-blood" class="nav-link">Find Blood</a></li>
+        <li><a href="#register" class="nav-link">Register to Donate</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <a href="#register" class="btn btn-primary nav-cta">Donate Now</a>
+
+      <!-- Hamburger button: animates into an X via JS toggling .is-open -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="home">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+      <!-- Decorative animated heartbeat pulse line — the page's signature motif -->
+      <svg class="hero-pulse" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="hero-pulse-path" d="M0,60 L160,60 L190,20 L220,100 L250,60 L290,60 L315,45 L340,60 L420,60 L450,10 L480,110 L510,60 L1000,60" />
+      </svg>
+
+      <div class="hero-content">
+        <p class="eyebrow">Every 2 seconds, someone needs blood</p>
+        <h1 class="hero-heading">Give the Gift of <span class="text-accent">Life</span></h1>
+        <p class="hero-subtext">
+          One donation can save up to three lives. Connect with nearby donors in
+          minutes, or register today to join a community of everyday heroes
+          keeping hospitals stocked when it matters most.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#find-blood" class="btn btn-primary">Find a Donor</a>
+          <a href="#register" class="btn btn-outline">Become a Donor</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div class="hero-stat">
+            <dt>Lives saved per donation</dt>
+            <dd>3</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Registered donors</dt>
+            <dd>12,400+</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Cities covered</dt>
+            <dd>58</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ==================== FIND BLOOD / SEARCH SECTION ==================== -->
+    <section class="section find-blood" id="find-blood">
+      <div class="section-heading">
+        <p class="eyebrow">Find Blood</p>
+        <h2>Search for a donor near you</h2>
+        <p class="section-subtext">Filter by blood group and location to see donors available to help right now.</p>
+      </div>
+
+      <form class="search-card" id="searchForm" novalidate>
+        <div class="form-field">
+          <label for="bloodGroup">Blood Group</label>
+          <select id="bloodGroup" name="bloodGroup" required>
+            <option value="" disabled selected>Select group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="location">City / Zip Code</label>
+          <input type="text" id="location" name="location" placeholder="e.g. Ludhiana or 141001" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary search-btn">
+          <span>Search</span>
+        </button>
+      </form>
+
+      <!-- Search results are injected here by script.js -->
+      <div id="searchResults" class="donor-results" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== DONOR REGISTRATION FORM ==================== -->
+    <section class="section register" id="register">
+      <div class="section-heading">
+        <p class="eyebrow">Join Us</p>
+        <h2>Register to donate</h2>
+        <p class="section-subtext">Fill in your details below. It takes less than a minute, and could mean everything to someone else.</p>
+      </div>
+
+      <form class="register-card" id="registerForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Jordan Lee" required />
+            <span class="field-error" id="error-fullName"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" placeholder="18" min="1" required />
+            <span class="field-error" id="error-age"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="regBloodGroup">Blood Group</label>
+            <select id="regBloodGroup" name="regBloodGroup" required>
+              <option value="" disabled selected>Select group</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+            <span class="field-error" id="error-regBloodGroup"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="98765 43210" required />
+            <span class="field-error" id="error-phone"></span>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="lastDonation">Last Donation Date <span class="label-optional">(leave blank if first time)</span></label>
+            <input type="date" id="lastDonation" name="lastDonation" />
+            <span class="field-error" id="error-lastDonation"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary register-btn">Complete Registration</button>
+
+        <!-- Success / error banner shown after submission -->
+        <div id="formMessage" class="form-message" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- ==================== INFO / GUIDELINES SECTION ==================== -->
+    <section class="section guidelines">
+      <div class="section-heading">
+        <p class="eyebrow">Before You Donate</p>
+        <h2>Basic donation guidelines</h2>
+        <p class="section-subtext">A quick checklist to see if you're ready to donate today.</p>
+      </div>
+
+      <div class="guidelines-grid">
+        <article class="guideline-card">
+          <div class="guideline-icon" aria-hidden="true">⚖️</div>
+          <h3>Weight &amp; Age</h3>
+          <p>Donors should be at least 18 years old and weigh a minimum of 50kg (110 lbs) to donate safely.</p>
+        </article>
+
+        <article class="guideline-card">
+          <div class="guideline-icon" aria-hidden="true">🗓️</div>
+          <h3>Donation Frequency</h3>
+          <p>Whole blood donors can give again after 56 days. Plasma donors may be eligible sooner — every 28 days.</p>
+        </article>
+
+        <article class="guideline-card">
+          <div class="guideline-icon" aria-hidden="true">❤️‍🩹</div>
+          <h3>Good Health</h3>
+          <p>You should feel well on the day of donation, free from cold, flu, or fever, with a normal pulse and blood pressure.</p>
+        </article>
+
+        <article class="guideline-card">
+          <div class="guideline-icon" aria-hidden="true">🍽️</div>
+          <h3>Eat &amp; Hydrate</h3>
+          <p>Eat a healthy meal and drink plenty of water in the hours before donating to keep your iron and fluid levels up.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-text">Life<strong>Drop</strong></span>
+        </a>
+        <p>Connecting willing donors with people who need them, one drop at a time.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#find-blood">Find Blood</a></li>
+          <li><a href="#register">Register to Donate</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Emergency Contacts</h4>
+        <ul>
+          <li>Ambulance: <a href="tel:102">102</a></li>
+          <li>Blood Helpline: <a href="tel:18001801234">1800-180-1234</a></li>
+          <li>Email: <a href="mailto:help@lifedrop.org">help@lifedrop.org</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Facebook">f</a>
+          <a href="#" class="social-icon" aria-label="Twitter / X">𝕏</a>
+          <a href="#" class="social-icon" aria-label="Instagram">◎</a>
+          <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="currentYear"></span> LifeDrop Blood Donation Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
