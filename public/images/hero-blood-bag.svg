@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 325">
+  <defs>
+    <linearGradient id="film" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fffdfa"/>
+      <stop offset=".51" stop-color="#f4dadb"/>
+      <stop offset="1" stop-color="#ce969e"/>
+    </linearGradient>
+    <linearGradient id="blood" x1="125" y1="100" x2="265" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d52d45"/>
+      <stop offset=".47" stop-color="#a71833"/>
+      <stop offset="1" stop-color="#641023"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="128" y1="40" x2="265" y2="241" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset=".52" stop-color="#f1c2c7"/>
+      <stop offset="1" stop-color="#ab6474"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".88" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff0ee"/>
+    </linearGradient>
+    <radialGradient id="cell" cx=".31" cy=".24" r=".78">
+      <stop stop-color="#f7959b"/>
+      <stop offset=".58" stop-color="#d52d45"/>
+      <stop offset="1" stop-color="#8f1830"/>
+    </radialGradient>
+    <radialGradient id="ground">
+      <stop stop-color="#8f1830" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#8f1830" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bag-shadow" x="-.35" y="-.2" width="1.7" height="1.5">
+      <feDropShadow dx="4" dy="11" stdDeviation="9" flood-color="#671328" flood-opacity=".23"/>
+    </filter>
+    <clipPath id="chamber">
+      <path d="M146 64h101q12 0 14 14l5 134q1 16-15 16H141q-16 0-15-16l6-134q1-14 14-14Z"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="207" cy="300" rx="109" ry="17" fill="url(#ground)"/>
+
+  <!-- A red blood cell and two small drops give the bag depth and scale. -->
+  <g transform="translate(79 114) rotate(-28)">
+    <ellipse rx="19" ry="12" fill="url(#cell)"/>
+    <ellipse cy="-1" rx="9" ry="4" fill="#92182e" opacity=".59"/>
+    <path d="M-14-4q9-8 23-4" fill="none" stroke="#ffc3c6" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+  </g>
+  <path d="M316 111c4 8 13 17 13 24a13 13 0 0 1-26 0c0-7 9-16 13-24Z" fill="url(#cell)"/>
+  <path d="M309 135q0 4 3 6" fill="none" stroke="#ffdbda" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+  <path d="M90 173c2 5 7 10 7 14a7 7 0 0 1-14 0c0-4 5-9 7-14Z" fill="url(#cell)" opacity=".78"/>
+
+  <g transform="rotate(-12 196 149)">
+    <!-- Soft clear tubing with a crimson core and a narrow specular highlight. -->
+    <path d="M210 254v13c0 34 69 45 90 20 9-11 5-23-5-26-11-3-18 5-16 14" fill="none" stroke="#c98a95" stroke-width="9" stroke-linecap="round"/>
+    <path d="M210 254v13c0 34 69 45 90 20 9-11 5-23-5-26-11-3-18 5-16 14" fill="none" stroke="#9e233d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M208 255v13c0 29 62 43 87 22" fill="none" stroke="#ffd6d6" stroke-width="1.25" stroke-linecap="round" opacity=".78"/>
+    <g fill="url(#film)" stroke="#b97784" stroke-width="1.2">
+      <rect x="168" y="225" width="16" height="28" rx="5"/>
+      <rect x="201" y="226" width="18" height="32" rx="5"/>
+    </g>
+    <rect x="165" y="246" width="22" height="9" rx="3" fill="#8f1830"/>
+    <path d="M202 247h16" stroke="#fff0ee" stroke-width="2"/>
+
+    <g filter="url(#bag-shadow)">
+      <!-- Welded perimeter with a die-cut hanger slot. -->
+      <path fill="url(#film)" fill-rule="evenodd" stroke="url(#seal)" stroke-width="2.5" d="M149 35h94q19 0 23 20l9 153q2 30-24 30H140q-26 0-24-29l9-153q3-21 24-21Zm39 11a4 4 0 0 0 0 8h16a4 4 0 0 0 0-8Z"/>
+      <g clip-path="url(#chamber)">
+        <rect x="124" y="62" width="145" height="168" fill="#e7b8bf"/>
+        <path d="M122 107c36 13 65-14 105-9 17 2 29 6 44 5v130H122Z" fill="url(#blood)"/>
+        <path d="M125 108c38 11 62-15 102-10 16 2 28 6 41 5" fill="none" stroke="#f68d97" stroke-width="2" opacity=".78"/>
+        <path d="M142 74q-7 39-6 66m1 47v20q-1 11 9 13" fill="none" stroke="#fff5f1" stroke-width="3" stroke-linecap="round" opacity=".42"/>
+        <path d="M257 124l3 81q1 14-12 17h-89" fill="none" stroke="#6c1026" stroke-width="2.5" opacity=".52"/>
+      </g>
+      <path d="M146 64h101q12 0 14 14l5 134q1 16-15 16H141q-16 0-15-16l6-134q1-14 14-14Z" fill="none" stroke="#a54b61" stroke-width="1" opacity=".37"/>
+
+      <rect x="143" y="126" width="105" height="67" rx="7" fill="#5f1126" opacity=".23" transform="translate(1 2)"/>
+      <rect x="143" y="126" width="105" height="67" rx="7" fill="url(#paper)" stroke="#fff" stroke-width=".8"/>
+      <path d="M155 137h12m-6-6v12" transform="translate(0 4)" stroke="#b31f3b" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="155" y="161" fill="#631529" font-family="Arial, sans-serif" font-size="10.2" font-weight="700" letter-spacing=".55">BLOOD DONATION</text>
+      <path d="M155 168h81" stroke="#d9b7bf"/>
+      <path d="M156 174v10m4-10v10m4-10v10m5-10v10m3-10v10m5-10v10m3-10v10m4-10v10" stroke="#813147" stroke-width="1.2"/>
+      <path d="M194 176h40m-40 5h26" stroke="#b88693" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

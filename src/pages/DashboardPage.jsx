@@ -1,0 +1,23 @@
+import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { BLOOD_GROUPS } from '../data/demoData.js';
+import { usePortal } from '../context/PortalContext.jsx';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
+import { countDistinctCities } from '../utils/format.js';
+export default function DashboardPage() {
+  const { donors, requests, loading, updateRequest, notify }=usePortal();useDocumentTitle('Dashboard');
+  const distribution=useMemo(()=>{
+    const counts=donors.reduce((all,donor)=>({...all,[donor.bloodGroup]:(all[donor.bloodGroup]||0)+1}),{});
+    return BLOOD_GROUPS.map((group)=>({group,count:counts[group]||0}));
+  },[donors]);
+  const max=Math.max(1,...distribution.map((item)=>item.count));
+  const cities=countDistinctCities(donors);
+  async function changeStatus(id,status){try{await updateRequest(id,{status});notify('Request status updated.');}catch(reason){notify(reason instanceof Error?reason.message:'Could not update request status.','error');}}
+  return <main className="page-width page-main dashboard-page"><div className="dashboard-welcome" data-reveal><div><span className="eyebrow">LIFEDROP OVERVIEW</span><h1>Your community <em>at a glance.</em></h1><p>Live summary from the donor and request records saved in this browser.</p></div><Link to="/donors" className="button button-primary">Open directory <span>↗</span></Link></div>
+    <section className="dashboard-stats"><DashStat label="Total donor profiles" value={loading?'—':donors.length} icon="D"/><DashStat label="Available donors" value={loading?'—':donors.filter((item)=>item.available).length} icon="✓"/><DashStat label="Total requests" value={loading?'—':requests.length} icon="R"/><DashStat label="Pending requests" value={loading?'—':requests.filter((item)=>item.status==='Pending'||item.status==='Open').length} icon="…"/></section>
+    <div className="dashboard-grid"><section className="dashboard-panel"><div className="panel-heading"><div><span className="eyebrow">DIRECTORY SNAPSHOT</span><h2>Blood group distribution</h2></div><span className="panel-total">{cities} cities</span></div><div className="distribution-chart">{distribution.map((item)=><div className="bar-row" key={item.group}><span className="bar-label">{item.group}</span><div className="bar-track"><div className="bar-fill" style={{width:`${Math.max(item.count?8:0,item.count/max*100)}%`}}/></div><strong>{item.count}</strong></div>)}</div><p className="chart-note">Includes clearly labelled sample profiles.</p></section>
+      <section className="dashboard-panel"><div className="panel-heading"><div><span className="eyebrow">LATEST ACTIVITY</span><h2>Recent registrations</h2></div><Link className="text-link" to="/donors">View directory →</Link></div><div className="activity-list">{donors.slice().sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0)).slice(0,5).map((donor)=><div className="activity-row" key={donor.id}><span className="activity-avatar">{donor.name.split(/\s+/).map((part)=>part[0]).slice(0,2).join('')}</span><div><strong>{donor.name}</strong><small>{donor.city} · {donor.sample?'Sample profile':'Community profile'}</small></div><span className="blood-chip">{donor.bloodGroup}</span></div>)}{!donors.length&&<p className="muted">No donors yet.</p>}</div></section>
+      <section className="dashboard-panel dashboard-wide"><div className="panel-heading"><div><span className="eyebrow">REQUEST TRACKER</span><h2>Recent blood requests</h2></div><Link className="text-link" to="/requests">Manage requests →</Link></div>{requests.length?<div className="dashboard-request-list">{requests.slice(0,5).map((request)=><div className="dashboard-request-row" key={request.id}><span className="group-mark">{request.bloodGroup}</span><div className="request-row-copy"><strong>{request.hospital}</strong><small>{request.city} · {request.units} unit{Number(request.units)===1?'':'s'} · {request.urgency}</small></div><select aria-label={`Update status for ${request.hospital}`} value={request.status} onChange={(e)=>changeStatus(request.id,e.target.value)}><option>Open</option><option>Pending</option><option>Closed</option></select></div>)}</div>:<div className="empty-state compact-empty"><p>No demo blood requests yet.</p><Link to="/requests" className="button button-outline button-small">Create a request</Link></div>}</section>
+    </div><p className="dashboard-disclaimer">LifeDrop is a frontend demo. Data is stored in LocalStorage on this device. No records are sent to a hospital or blood bank.</p></main>;
+}
+function DashStat({label,value,icon}){return <article className="dash-stat"><span className="dash-stat-icon">{icon}</span><small>{label}</small><strong>{value}</strong></article>}
