@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 export default function Modal({ title, onClose, children, wide = false, returnFocusRef }) {
+  const titleId = useId();
   const firstRef = useRef(null);
   const dialogRef = useRef(null);
   const closeRef = useRef(onClose);
@@ -28,5 +29,5 @@ export default function Modal({ title, onClose, children, wide = false, returnFo
       if (returnTarget instanceof HTMLElement && returnTarget.isConnected) returnTarget.focus();
     };
   }, []);
-  return <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><section ref={dialogRef} className={`modal-card ${wide ? 'modal-wide' : ''}`} role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1}><div className="modal-head"><h2 id="modal-title">{title}</h2><button ref={firstRef} className="icon-button" onClick={onClose} aria-label="Close dialog">×</button></div>{children}</section></div>;
+  return <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><section ref={dialogRef} className={`modal-card ${wide ? 'modal-wide' : ''}`} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}><div className="modal-head"><h2 id={titleId}>{title}</h2><button ref={firstRef} className="icon-button" onClick={onClose} aria-label="Close dialog">×</button></div>{children}</section></div>;
 }
