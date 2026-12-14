@@ -56,3 +56,16 @@ test('blood requests persist through creation, status updates, and deletion', as
   storage.setItem('lifedrop-requests', 'not JSON');
   await assert.rejects(fetchRequests(), /Could not load requests/);
 });
+
+test('overlapping donor saves preserve both registrations and give each a unique ID', async (t) => {
+  mockStorage(t);
+  const originalView = [];
+  await Promise.all([
+    saveDonor({ name: 'First donor', city: 'Delhi' }, originalView),
+    saveDonor({ name: 'Second donor', city: 'Delhi' }, originalView),
+  ]);
+  const saved = readSavedDonors();
+  assert.equal(new Set(saved.map((donor) => donor.id)).size, 2);
+  assert.deepEqual(saved.map((donor) => donor.name), ['Second donor', 'First donor']);
+  await assert.rejects(saveDonor({ ...saved[0], id: 'missing' }, originalView), /no longer available/);
+});
