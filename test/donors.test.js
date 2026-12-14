@@ -26,3 +26,10 @@ test('form validation accepts valid values and rejects age, phone and future dat
   assert.match(validateDonor({ ...valid, phone: '12345' }, today), /phone number/);
   assert.match(validateDonor({ ...valid, lastDonation: '2026-07-02' }, today), /future/);
 });
+
+test('availability and blood group sorting work independently', () => {
+  const unavailable = filterDonors(DEMO_DONORS, { ...filters, availability: 'unavailable' });
+  assert.deepEqual(unavailable.map((donor) => donor.id), ['demo-7', 'demo-3']);
+  const byGroup = filterDonors(DEMO_DONORS, { ...filters, sort: 'group' });
+  assert.deepEqual(byGroup.slice(0, 3).map((donor) => donor.bloodGroup), ['A+', 'A-', 'B+']);
+});
