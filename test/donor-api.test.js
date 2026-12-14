@@ -11,6 +11,8 @@ test('the donor client loads sample records over HTTP and merges browser registr
       response.writeHead(503).end();
     } else if (request.url === '/invalid') {
       response.writeHead(200, { 'Content-Type': 'application/json' }).end('{}');
+    } else if (request.url === '/invalid-record') {
+      response.writeHead(200, { 'Content-Type': 'application/json' }).end('[null]');
     } else {
       donorsHandler(request, response);
     }
@@ -25,7 +27,7 @@ test('the donor client loads sample records over HTTP and merges browser registr
   const storageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
-    value: { getItem: () => JSON.stringify([{ id: 'local-example', name: 'Demo registration' }]) },
+    value: { getItem: () => JSON.stringify([{ id: 'local-example', name: 'Demo registration', city: 'Delhi' }]) },
   });
   t.after(() => {
     if (storageDescriptor) Object.defineProperty(globalThis, 'localStorage', storageDescriptor);
@@ -44,4 +46,5 @@ test('the donor client loads sample records over HTTP and merges browser registr
   assert.equal(rejected.headers.get('allow'), 'GET');
   await assert.rejects(fetchDonors(`${origin}/unavailable`), /HTTP 503/);
   await assert.rejects(fetchDonors(`${origin}/invalid`), /invalid list/);
+  await assert.rejects(fetchDonors(`${origin}/invalid-record`), /invalid list/);
 });

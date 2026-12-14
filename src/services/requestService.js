@@ -2,7 +2,14 @@ const STORAGE_KEY = 'lifedrop-requests';
 
 function readSavedRequests() {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  if (!Array.isArray(saved)) throw new Error('Saved requests are not in the expected list format.');
+  if (!Array.isArray(saved) || !saved.every((request) =>
+    typeof request?.id === 'string' &&
+    typeof request.city === 'string' &&
+    typeof request.urgency === 'string' &&
+    typeof request.status === 'string'
+  )) {
+    throw new Error('Saved requests are not in the expected list format.');
+  }
   return saved;
 }
 

@@ -1,7 +1,15 @@
 const STORAGE_KEY = 'lifedrop-donors';
+
+function isDonorList(value) {
+  return Array.isArray(value) && value.every((donor) =>
+    typeof donor?.id === 'string' &&
+    typeof donor.name === 'string' &&
+    typeof donor.city === 'string'
+  );
+}
 export function readSavedDonors() {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  if (!Array.isArray(saved)) throw new Error('Saved donor data is not in the expected list format.');
+  if (!isDonorList(saved)) throw new Error('Saved donor data is not in the expected list format.');
   return saved;
 }
 const writeSaved = (donors) => localStorage.setItem(STORAGE_KEY, JSON.stringify(donors.filter((donor) => !donor.sample)));
@@ -11,7 +19,7 @@ export async function fetchDonors(endpoint = '/api/donors') {
   const response = await fetch(endpoint);
   if (!response.ok) throw new Error(`Donor API returned HTTP ${response.status}.`);
   const samples = await response.json();
-  if (!Array.isArray(samples)) throw new Error('Donor API returned an invalid list.');
+  if (!isDonorList(samples)) throw new Error('Donor API returned an invalid list.');
   return [...samples, ...readSavedDonors()];
 }
 export async function saveDonor(donor, allDonors) {

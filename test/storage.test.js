@@ -38,7 +38,7 @@ test('overlapping donor saves preserve both registrations and give each a unique
 test('overlapping request mutations use the latest saved list', async (t) => {
   mockStorage(t);
   replaceGlobal(t, 'window', { setTimeout: (callback) => setTimeout(callback, 0) });
-  await Promise.all([saveRequest({ hospital: 'One' }), saveRequest({ hospital: 'Two' })]);
+  await Promise.all([saveRequest({ hospital: 'One', city: 'Delhi', urgency: 'Urgent' }), saveRequest({ hospital: 'Two', city: 'Delhi', urgency: 'Urgent' })]);
   const [two, one] = await fetchRequests();
   assert.notEqual(one.id, two.id);
   await Promise.all([
@@ -47,4 +47,17 @@ test('overlapping request mutations use the latest saved list', async (t) => {
   ]);
   assert.deepEqual((await fetchRequests()).map(({ id, status }) => [id, status]), [[one.id, 'Pending']]);
   await assert.rejects(updateRequestRecord(two.id, { status: 'Open' }), /no longer available/);
+});
+
+test('malformed stored records fail cleanly and are not overwritten', async (t) => {
+  const storage = mockStorage(t);
+  replaceGlobal(t, 'window', { setTimeout: (callback) => setTimeout(callback, 0) });
+
+  for (const key of ['lifedrop-donors', 'lifedrop-requests']) storage.setItem(key, '[null]');
+  assert.throws(readSavedDonors, /expected list format/);
+  await assert.rejects(fetchRequests(), /expected list format/);
+  await assert.rejects(saveDonor({ name: 'Local donor', city: 'Delhi' }, []), /expected list format/);
+  await assert.rejects(saveRequest({ hospital: 'Demo hospital', city: 'Delhi', urgency: 'Standard' }), /expected list format/);
+  assert.equal(storage.getItem('lifedrop-donors'), '[null]');
+  assert.equal(storage.getItem('lifedrop-requests'), '[null]');
 });
