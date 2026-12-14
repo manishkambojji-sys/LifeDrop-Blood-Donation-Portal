@@ -11,15 +11,19 @@ import { filterDonors } from '../utils/donors.js';
 export default function DonorsPage() {
   const { donors, loading, error, upsertDonor, removeDonor, notify } = usePortal();
   const [params, setParams] = useSearchParams();
+  const requestedGroup = params.get('bloodGroup') || '';
   // useState keeps donor filters and pagination in sync with the rendered directory.
-  const [name, setName] = useState(''); const [city, setCity] = useState(''); const [bloodGroup, setBloodGroup] = useState(params.get('bloodGroup') || '');
+  const [name, setName] = useState(''); const [city, setCity] = useState(''); const [bloodGroup, setBloodGroup] = useState(requestedGroup);
   const [availability, setAvailability] = useState('all'); const [sort, setSort] = useState('name'); const [page, setPage] = useState(1); const [selected, setSelected] = useState(null); const [editing, setEditing] = useState(null);
   // useRef focuses the existing search field without triggering another render.
   const searchRef = useRef(null); const modalTriggerRef = useRef(null); const perPage = 6;
   useDocumentTitle('Find donors');
   // useEffect focuses search on mount and syncs the selected group with the URL.
   useEffect(() => { searchRef.current?.focus({ preventScroll: true }); }, []);
-  useEffect(() => { const requested = params.get('bloodGroup'); if (requested) setBloodGroup(requested); }, [params]);
+  useEffect(() => {
+    setBloodGroup(requestedGroup);
+    setPage(1);
+  }, [requestedGroup]);
   const filtered = useMemo(
     () => filterDonors(donors, { name, city, bloodGroup, availability, sort }),
     [donors, name, city, bloodGroup, availability, sort],
