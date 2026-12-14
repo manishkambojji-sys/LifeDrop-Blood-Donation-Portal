@@ -15,14 +15,32 @@ export async function fetchDonors(endpoint = '/api/donors') {
   return [...samples, ...readSavedDonors()];
 }
 export async function saveDonor(donor, allDonors) {
-  await Promise.resolve();
-  const next = donor.id ? allDonors.map((item) => item.id === donor.id ? donor : item) : [{ ...donor, id: `donor-${Date.now()}`, createdAt: new Date().toISOString(), sample: false }, ...allDonors];
-  writeSaved(next);
-  return next;
+  const saved = readSavedDonors();
+  if (donor.id && !saved.some((item) => item.id === donor.id)) {
+    throw new Error('This donor profile is no longer available to edit.');
+  }
+
+  const local = donor.id
+    ? saved.map((item) => item.id === donor.id ? donor : item)
+    : [{ ...donor, id: `donor-${crypto.randomUUID()}`, createdAt: new Date().toISOString(), sample: false }, ...saved];
+  writeSaved(local);
+  return reconcileDonors(allDonors, local);
 }
+
+// Preserve known display order while retaining profiles written since the caller's snapshot.
+function reconcileDonors(previous, saved) {
+  const remaining = new Map(saved.map((donor) => [donor.id, donor]));
+  const known = previous.flatMap((item) => {
+    if (item.sample) return [item];
+    const stored = remaining.get(item.id);
+    remaining.delete(item.id);
+    return stored ? [stored] : [];
+  });
+  return [...remaining.values(), ...known];
+}
+
 export async function deleteDonor(id, allDonors) {
-  await Promise.resolve();
-  const next = allDonors.filter((donor) => donor.id !== id);
-  writeSaved(next);
-  return next;
+  const local = readSavedDonors().filter((donor) => donor.id !== id);
+  writeSaved(local);
+  return reconcileDonors(allDonors, local);
 }
