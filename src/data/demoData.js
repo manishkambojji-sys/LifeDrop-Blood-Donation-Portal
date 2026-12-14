@@ -1,4 +1,5 @@
 export const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+export const REQUEST_STATUSES = ['Open', 'Pending', 'Closed'];
 
 // These profiles are clearly marked sample records and contain no contact details.
 export const DEMO_DONORS = [
