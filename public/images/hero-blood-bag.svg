@@ -75,7 +75,7 @@
       <rect x="143" y="126" width="105" height="67" rx="7" fill="#5f1126" opacity=".23" transform="translate(1 2)"/>
       <rect x="143" y="126" width="105" height="67" rx="7" fill="url(#paper)" stroke="#fff" stroke-width=".8"/>
       <path d="M155 137h12m-6-6v12" transform="translate(0 4)" stroke="#b31f3b" stroke-width="2.4" stroke-linecap="round"/>
-      <text x="155" y="161" fill="#631529" font-family="Arial, sans-serif" font-size="10.2" font-weight="700" letter-spacing=".55">BLOOD DONATION</text>
+      <text x="155" y="161" fill="#631529" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing=".55">BLOOD DONATION</text>
       <path d="M155 168h81" stroke="#d9b7bf"/>
       <path d="M156 174v10m4-10v10m4-10v10m5-10v10m3-10v10m5-10v10m3-10v10m4-10v10" stroke="#813147" stroke-width="1.2"/>
       <path d="M194 176h40m-40 5h26" stroke="#b88693" stroke-width="1.2" stroke-linecap="round"/>
