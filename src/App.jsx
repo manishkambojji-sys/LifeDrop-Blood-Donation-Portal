@@ -30,9 +30,9 @@ function SiteLayout() {
   return (
     <>
       <Header />
-      {loading && <div className="global-loading"><span />Loading portal data…</div>}
+      {loading && <div className="global-loading" role="status"><span aria-hidden="true" />Loading portal data…</div>}
       {error && <div className="storage-error-banner" role="alert">{error} Please try reloading.</div>}
-      <Suspense fallback={<div className="global-loading" role="status"><span />Loading page…</div>}>
+      <Suspense fallback={<div className="global-loading" role="status"><span aria-hidden="true" />Loading page…</div>}>
         <PageContent />
       </Suspense>
       <Footer />
