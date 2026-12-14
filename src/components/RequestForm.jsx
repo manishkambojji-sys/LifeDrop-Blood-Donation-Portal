@@ -5,7 +5,29 @@ export default function RequestForm({ onSubmit, onCancel, onError }) {
   const [form, setForm] = useState(emptyRequest); const [error, setError] = useState(''); const [isSubmitting, setIsSubmitting] = useState(false); const patientRef = useRef(null);
   useEffect(() => { patientRef.current?.focus({ preventScroll: true }); }, []);
   const change = (event) => setForm((previous) => ({ ...previous, [event.target.name]: event.target.value }));
-  async function submit(event) { event.preventDefault(); setError(''); if (isSubmitting) return; if (digitsOnly(form.phone).length < 10 || digitsOnly(form.phone).length > 15) { setError('Enter a valid contact number with 10–15 digits.'); return; } setIsSubmitting(true); try { await onSubmit(form); setForm(emptyRequest); } catch (reason) { const message = reason instanceof Error ? reason.message : 'Could not save the blood request. Please try again.'; setError(message); onError?.(message); } finally { setIsSubmitting(false); } }
+  async function submit(event) {
+    event.preventDefault();
+    if (isSubmitting) return;
+    setError('');
+
+    const contactDigits = digitsOnly(form.phone).length;
+    if (contactDigits < 10 || contactDigits > 15) {
+      setError('Enter a valid contact number with 10–15 digits.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await onSubmit(form);
+      setForm(emptyRequest);
+    } catch (reason) {
+      const message = reason instanceof Error ? reason.message : 'Could not save the blood request. Please try again.';
+      setError(message);
+      onError?.(message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
   return <form className="form-card request-form" onSubmit={submit}><div className="form-grid">
     <div className="form-field"><label htmlFor="patient">Patient name</label><input ref={patientRef} data-autofocus id="patient" name="patientName" value={form.patientName} onChange={change} required/></div>
     <div className="form-field"><label htmlFor="request-group">Blood group needed</label><select id="request-group" name="bloodGroup" value={form.bloodGroup} onChange={change} required><option value="">Choose a group</option>{BLOOD_GROUPS.map((group) => <option key={group}>{group}</option>)}</select></div>
