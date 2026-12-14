@@ -25,7 +25,7 @@ function mockStorage(t) {
 test('donor persistence keeps local edits and excludes sample profiles', async (t) => {
   const storage = mockStorage(t);
   const sample = { id: 'demo-1', name: 'Sample donor', sample: true };
-  const added = await saveDonor({ name: 'Local donor' }, [sample]);
+  const added = await saveDonor({ name: 'Local donor', city: 'Chandigarh' }, [sample]);
   const [profile] = added;
   assert.deepEqual(readSavedDonors(), [profile]);
 
@@ -43,7 +43,7 @@ test('blood requests persist through creation, status updates, and deletion', as
   replaceGlobal(t, 'window', { setTimeout: (callback) => setTimeout(callback, 0) });
 
   assert.deepEqual(await fetchRequests(), []);
-  const created = await saveRequest({ hospital: 'Demo hospital' });
+  const created = await saveRequest({ hospital: 'Demo hospital', city: 'Delhi', urgency: 'Standard' });
   assert.equal(created[0].status, 'Open');
   assert.deepEqual(await fetchRequests(), created);
 
@@ -73,7 +73,7 @@ test('overlapping donor saves preserve both registrations and give each a unique
 test('overlapping request mutations use the latest saved list', async (t) => {
   mockStorage(t);
   replaceGlobal(t, 'window', { setTimeout: (callback) => setTimeout(callback, 0) });
-  await Promise.all([saveRequest({ hospital: 'One' }), saveRequest({ hospital: 'Two' })]);
+  await Promise.all([saveRequest({ hospital: 'One', city: 'Delhi', urgency: 'Urgent' }), saveRequest({ hospital: 'Two', city: 'Delhi', urgency: 'Urgent' })]);
   const [two, one] = await fetchRequests();
   assert.notEqual(one.id, two.id);
   await Promise.all([
@@ -82,4 +82,17 @@ test('overlapping request mutations use the latest saved list', async (t) => {
   ]);
   assert.deepEqual((await fetchRequests()).map(({ id, status }) => [id, status]), [[one.id, 'Pending']]);
   await assert.rejects(updateRequestRecord(two.id, { status: 'Open' }), /no longer available/);
+});
+
+test('malformed stored records fail cleanly and are not overwritten', async (t) => {
+  const storage = mockStorage(t);
+  replaceGlobal(t, 'window', { setTimeout: (callback) => setTimeout(callback, 0) });
+
+  for (const key of ['lifedrop-donors', 'lifedrop-requests']) storage.setItem(key, '[null]');
+  assert.throws(readSavedDonors, /expected list format/);
+  await assert.rejects(fetchRequests(), /expected list format/);
+  await assert.rejects(saveDonor({ name: 'Local donor', city: 'Delhi' }, []), /expected list format/);
+  await assert.rejects(saveRequest({ hospital: 'Demo hospital', city: 'Delhi', urgency: 'Standard' }), /expected list format/);
+  assert.equal(storage.getItem('lifedrop-donors'), '[null]');
+  assert.equal(storage.getItem('lifedrop-requests'), '[null]');
 });
