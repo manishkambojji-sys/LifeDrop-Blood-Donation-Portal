@@ -42,9 +42,9 @@ export function PortalProvider({ children }) {
     return next.find((item) => item.id === donor.id) || next[0];
   }, [donors]);
   const removeDonor = useCallback(async (id) => { setDonors(await deleteDonor(id, donors)); }, [donors]);
-  const createRequest = useCallback(async (request) => { const next = await saveRequest(request, requests); setRequests(next); return next[0]; }, [requests]);
-  const updateRequest = useCallback(async (id, updates) => { const next = await updateRequestRecord(id, updates, requests); setRequests(next); }, [requests]);
-  const removeRequest = useCallback(async (id) => { setRequests(await deleteRequest(id, requests)); }, [requests]);
+  const createRequest = useCallback(async (request) => { const next = await saveRequest(request); setRequests(next); return next[0]; }, []);
+  const updateRequest = useCallback(async (id, updates) => { const next = await updateRequestRecord(id, updates); setRequests(next); }, []);
+  const removeRequest = useCallback(async (id) => { setRequests(await deleteRequest(id)); }, []);
   const login = useCallback((email, name) => { const next = signIn(email, name); setUser(next); return next; }, []);
   const logout = useCallback(() => {
     try { signOut(); setUser(null); notify('You have logged out of the demo session.'); }

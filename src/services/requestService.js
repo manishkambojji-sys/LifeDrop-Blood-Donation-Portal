@@ -1,32 +1,38 @@
 const STORAGE_KEY = 'lifedrop-requests';
+
+function readSavedRequests() {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  if (!Array.isArray(saved)) throw new Error('Saved requests are not in the expected list format.');
+  return saved;
+}
+
 export function fetchRequests() {
   return new Promise((resolve, reject) => {
     window.setTimeout(() => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (!Array.isArray(saved)) throw new Error('Saved requests are not in the expected list format.');
-        resolve(saved);
-      }
+      try { resolve(readSavedRequests()); }
       catch (error) { reject(new Error(`Could not load requests: ${error.message}`)); }
     }, 220);
   });
 }
-export function persistRequests(requests) { localStorage.setItem(STORAGE_KEY, JSON.stringify(requests)); }
-export async function saveRequest(request, requests) {
-  await Promise.resolve();
-  const next = [{ ...request, id: `request-${Date.now()}`, createdAt: new Date().toISOString(), status: 'Open' }, ...requests];
-  persistRequests(next);
-  return next;
+
+function persistRequests(requests) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
+  return requests;
 }
-export async function updateRequestRecord(id, updates, requests) {
-  await Promise.resolve();
-  const next = requests.map((item) => item.id === id ? { ...item, ...updates } : item);
-  persistRequests(next);
-  return next;
+
+export async function saveRequest(request) {
+  const record = { ...request, id: `request-${crypto.randomUUID()}`, createdAt: new Date().toISOString(), status: 'Open' };
+  return persistRequests([record, ...readSavedRequests()]);
 }
-export async function deleteRequest(id, requests) {
-  await Promise.resolve();
-  const next = requests.filter((item) => item.id !== id);
-  persistRequests(next);
-  return next;
+
+export async function updateRequestRecord(id, updates) {
+  const saved = readSavedRequests();
+  if (!saved.some((item) => item.id === id)) {
+    throw new Error('This blood request is no longer available to update.');
+  }
+  return persistRequests(saved.map((item) => item.id === id ? { ...item, ...updates } : item));
+}
+
+export async function deleteRequest(id) {
+  return persistRequests(readSavedRequests().filter((item) => item.id !== id));
 }

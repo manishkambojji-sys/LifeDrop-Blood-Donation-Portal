@@ -34,3 +34,17 @@ test('overlapping donor saves preserve both registrations and give each a unique
   assert.deepEqual(saved.map((donor) => donor.name), ['Second donor', 'First donor']);
   await assert.rejects(saveDonor({ ...saved[0], id: 'missing' }, originalView), /no longer available/);
 });
+
+test('overlapping request mutations use the latest saved list', async (t) => {
+  mockStorage(t);
+  replaceGlobal(t, 'window', { setTimeout: (callback) => setTimeout(callback, 0) });
+  await Promise.all([saveRequest({ hospital: 'One' }), saveRequest({ hospital: 'Two' })]);
+  const [two, one] = await fetchRequests();
+  assert.notEqual(one.id, two.id);
+  await Promise.all([
+    updateRequestRecord(one.id, { status: 'Pending' }),
+    deleteRequest(two.id),
+  ]);
+  assert.deepEqual((await fetchRequests()).map(({ id, status }) => [id, status]), [[one.id, 'Pending']]);
+  await assert.rejects(updateRequestRecord(two.id, { status: 'Open' }), /no longer available/);
+});
