@@ -2,6 +2,11 @@
 
 LifeDrop is a responsive React frontend demonstration that helps people explore donor discovery, donor profile registration, local blood requests, and a community dashboard. It extends the original LifeDrop identity into a multi-page app built for Front End Engineering coursework and viva practice.
 
+## Links
+
+- [Live LifeDrop portal](https://life-drop-blood-donation-portal-puce.vercel.app)
+- [Donor API response](https://life-drop-blood-donation-portal-puce.vercel.app/api/donors)
+
 ## Project objectives
 
 - Demonstrate how a React interface can connect donor profiles with people searching by blood group and location.
@@ -41,6 +46,8 @@ npm run preview
 ```
 
 Run the automated tests with `npm test`. Use Node.js 24 for development and testing. The tests cover combined donor filters, an empty result, form validation, and the donor client against a real local HTTP server.
+
+The API integration test opens a temporary loopback port. If you are running the project in a restricted sandbox, allow localhost access for the full suite.
 
 ## API and deployment
 
