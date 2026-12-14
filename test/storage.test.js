@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { deleteDonor, readSavedDonors, saveDonor } from '../src/services/donorService.js';
+import { deleteRequest, fetchRequests, saveRequest, updateRequestRecord } from '../src/services/requestService.js';
 
 function replaceGlobal(t, key, value) {
   const original = Object.getOwnPropertyDescriptor(globalThis, key);
@@ -35,4 +36,23 @@ test('donor persistence keeps local edits and excludes sample profiles', async (
 
   storage.setItem('lifedrop-donors', '{}');
   assert.throws(readSavedDonors, /expected list format/);
+});
+
+test('blood requests persist through creation, status updates, and deletion', async (t) => {
+  const storage = mockStorage(t);
+  replaceGlobal(t, 'window', { setTimeout: (callback) => setTimeout(callback, 0) });
+
+  assert.deepEqual(await fetchRequests(), []);
+  const created = await saveRequest({ hospital: 'Demo hospital' }, []);
+  assert.equal(created[0].status, 'Open');
+  assert.deepEqual(await fetchRequests(), created);
+
+  const updated = await updateRequestRecord(created[0].id, { status: 'Pending' }, created);
+  assert.equal(updated[0].status, 'Pending');
+  assert.deepEqual(await fetchRequests(), updated);
+  await deleteRequest(updated[0].id, updated);
+  assert.deepEqual(await fetchRequests(), []);
+
+  storage.setItem('lifedrop-requests', 'not JSON');
+  await assert.rejects(fetchRequests(), /Could not load requests/);
 });
