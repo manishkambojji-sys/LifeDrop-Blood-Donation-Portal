@@ -19,5 +19,41 @@ function PageContent() {
   return <Outlet />;
 }
 
-function SiteLayout(){const location=useLocation();useEffect(()=>{window.scrollTo({top:0,behavior:'smooth'});},[location.pathname]);const {loading,error}=usePortal();return <><Header/>{loading&&<div className="global-loading"><span/>Loading portal data…</div>}{error&&<div className="storage-error-banner" role="alert">{error} Please try reloading.</div>}<Suspense fallback={<div className="global-loading" role="status"><span/>Loading page…</div>}><PageContent/></Suspense><Footer/><Toast/></>}
-export default function App(){return <Routes><Route element={<SiteLayout/>}><Route index element={<HomePage/>}/><Route path="donors" element={<DonorsPage/>}/><Route path="donors/:id" element={<DonorDetailPage/>}/><Route path="register" element={<RegisterPage/>}/><Route path="requests" element={<RequestsPage/>}/><Route path="login" element={<AuthPage/>}/><Route path="dashboard" element={<ProtectedRoute><DashboardPage/></ProtectedRoute>}/><Route path="*" element={<NotFoundPage/>}/></Route></Routes>}
+function SiteLayout() {
+  const { pathname } = useLocation();
+  const { loading, error } = usePortal();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [pathname]);
+
+  return (
+    <>
+      <Header />
+      {loading && <div className="global-loading"><span />Loading portal data…</div>}
+      {error && <div className="storage-error-banner" role="alert">{error} Please try reloading.</div>}
+      <Suspense fallback={<div className="global-loading" role="status"><span />Loading page…</div>}>
+        <PageContent />
+      </Suspense>
+      <Footer />
+      <Toast />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<SiteLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="donors" element={<DonorsPage />} />
+        <Route path="donors/:id" element={<DonorDetailPage />} />
+        <Route path="register" element={<RegisterPage />} />
+        <Route path="requests" element={<RequestsPage />} />
+        <Route path="login" element={<AuthPage />} />
+        <Route path="dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}
