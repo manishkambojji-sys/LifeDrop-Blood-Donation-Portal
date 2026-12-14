@@ -11,7 +11,7 @@ export function fetchRequests() {
     }, 220);
   });
 }
-export function persistRequests(requests) { localStorage.setItem(STORAGE_KEY, JSON.stringify(requests)); }
+function persistRequests(requests) { localStorage.setItem(STORAGE_KEY, JSON.stringify(requests)); }
 export async function saveRequest(request, requests) {
   await Promise.resolve();
   const next = [{ ...request, id: `request-${Date.now()}`, createdAt: new Date().toISOString(), status: 'Open' }, ...requests];
